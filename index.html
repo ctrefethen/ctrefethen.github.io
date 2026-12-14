@@ -1,36 +1,386 @@
----
-layout: page
-description: ""
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colby Trefethen | Mechanical Design Portfolio</title>
+<meta name="description" content="Colby Trefethen, mechanical engineering student at CU Boulder. Design work, machined parts, and projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F3F1;      /* drawing sheet */
+  --sheet:#FBFBFA;      /* inside the border */
+  --ink:#1B2228;        /* line work */
+  --graphite:#5E666E;   /* secondary text */
+  --rule:#BFC5CA;       /* thin lines */
+  --brass:#A9812F;      /* the putter */
+  --measure:clamp(1rem,0.9rem + 0.4vw,1.125rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:var(--measure);line-height:1.55;font-variation-settings:"wdth" 100}
+a{color:inherit;text-decoration-color:var(--brass);text-underline-offset:.2em;text-decoration-thickness:1.5px}
+a:hover{color:var(--brass)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 
-{% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-    </a>
-    <p class="post-meta">Posted by {{ post.author }} on {{ post.date | date: "%B %-d, %Y" }}</p>
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:.95rem}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.mark{font-weight:700;font-variation-settings:"wdth" 125;text-decoration:none;letter-spacing:.01em}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr minmax(220px,300px);gap:clamp(24px,5vw,64px);align-items:end;padding:clamp(40px,8vw,96px) 0 clamp(40px,6vw,72px);border-bottom:2px solid var(--ink)}
+.hero h1{margin:0;font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(3.4rem,11vw,9.5rem);line-height:.86;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.hero p.lede{max-width:34ch;font-size:clamp(1.15rem,1rem + .8vw,1.5rem);line-height:1.4;margin:28px 0 0}
+.hero .links{margin-top:22px;display:flex;gap:20px;flex-wrap:wrap;font-size:.98rem}
+.hero figure{margin:0}
+.hero figure img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.05);border:1px solid var(--ink)}
+.hero figcaption{font-size:.82rem;color:var(--graphite);margin-top:8px}
+
+/* intro facts */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+.facts div{padding:22px 24px 22px 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--rule)}
+.facts b{display:block;font-weight:650;font-size:1rem}
+.facts span{color:var(--graphite);font-size:.95rem}
+
+section h2{font-weight:750;font-variation-settings:"wdth" 75;font-size:clamp(2rem,1.4rem + 2.4vw,3.2rem);line-height:1;margin:0 0 8px}
+section>.wrap>p.sub{color:var(--graphite);margin:0 0 36px;max-width:60ch}
+.block{padding:clamp(56px,8vw,96px) 0 0}
+
+/* project sheets: the drawing-sheet idea */
+.sheet{background:var(--sheet);border:2px solid var(--ink);margin:0 0 32px;display:grid;grid-template-columns:1fr;position:relative}
+.sheet:has(.views){grid-template-columns:1.25fr 1fr}
+@media (min-width:861px){.sheet:not(:has(.views)) .body{flex-direction:row}.sheet:not(:has(.views)) .tb{width:340px;flex:none;border-top:0;border-left:1px solid var(--ink);align-content:start}}
+.views{border-right:1px solid var(--ink);display:grid;gap:1px;background:var(--rule)}
+.views.two{grid-template-rows:1.6fr 1fr}
+.view{background:var(--sheet);position:relative;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.view img{width:100%;height:100%;object-fit:cover}
+.view .empty{color:var(--graphite);font-size:.9rem;text-align:center;padding:24px;max-width:28ch}
+.view .empty::before{content:"";display:block;width:56px;height:56px;margin:0 auto 12px;border:1.5px solid var(--rule);border-radius:50%;background:
+  linear-gradient(var(--rule),var(--rule)) center/1.5px 100% no-repeat,
+  linear-gradient(var(--rule),var(--rule)) center/100% 1.5px no-repeat}
+.view .tag{position:absolute;left:12px;bottom:10px;font-size:.78rem;color:var(--graphite);background:var(--sheet);padding:2px 6px}
+.body{display:flex;flex-direction:column}
+.body .text{padding:28px 30px 24px;flex:1}
+.body h3{margin:0 0 4px;font-weight:750;font-variation-settings:"wdth" 80;font-size:clamp(1.6rem,1.2rem + 1.2vw,2.2rem);line-height:1.05}
+.body .role{color:var(--graphite);margin:0 0 16px;font-size:.98rem}
+.body p{margin:0 0 12px;max-width:52ch}
+.body ul{margin:0 0 4px;padding-left:1.1em}
+.body li{margin:0 0 6px}
+.body li::marker{color:var(--brass)}
+
+/* title block, like the corner of a drawing */
+.tb{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--ink);font-size:.86rem}
+.tb div{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tb div:nth-child(2n){border-right:0}
+.tb dt{color:var(--graphite);font-size:.76rem}
+.tb dd{margin:0;font-weight:600}
+.tb .wide{grid-column:1/-1;border-right:0}
+.tb div:last-child,.tb div:nth-last-child(2):not(.wide){border-bottom:0}
+
+/* experience */
+.jobs{border-top:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.job .when{color:var(--graphite);font-size:.95rem}
+.job h3{margin:0;font-weight:700;font-size:1.25rem}
+.job .pos{margin:2px 0 10px;color:var(--graphite)}
+.job p{margin:0;max-width:64ch}
+
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:2px solid var(--ink)}
+.skills div{padding:16px 0;border-bottom:1px solid var(--rule)}
+.skills b{display:block;font-weight:650}
+.skills span{color:var(--graphite)}
+
+footer{margin-top:clamp(64px,8vw,110px);background:var(--ink);color:var(--paper);padding:56px 0 40px}
+footer h2{color:var(--paper);margin:0 0 14px}
+footer p{max-width:54ch;margin:0 0 20px}
+footer .links{display:flex;gap:24px;flex-wrap:wrap}
+footer a{color:var(--paper)}
+footer small{display:block;margin-top:42px;color:#9AA2A9}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .hero figure{max-width:240px}
+  .sheet{grid-template-columns:1fr}
+  .views{border-right:0;border-bottom:1px solid var(--ink)}
+  .facts{grid-template-columns:1fr}
+  .facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .job{grid-template-columns:1fr;gap:4px}
+  .skills{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 span{animation:draw .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 span+span{animation-delay:.08s}
+  @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">CT</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="Colby_Trefethen_Resume.pdf">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1><span>Colby</span><span>Trefethen</span></h1>
+      <p class="lede">Mechanical engineer who designs parts and then machines them himself. Graduating from CU Boulder in May 2027.</p>
+      <div class="links">
+        <a href="mailto:colby@trefethen.us">colby@trefethen.us</a>
+        <a href="https://www.linkedin.com/in/colbytrefethen/">LinkedIn</a>
+        <a href="Colby_Trefethen_Resume.pdf">Resume (PDF)</a>
+      </div>
+    </div>
+    <figure>
+      <img src="img/colby.jpg" alt="Portrait of Colby Trefethen" width="640" height="640">
+    </figure>
+  </section>
+
+  <div class="facts">
+    <div><b>B.S. Mechanical Engineering</b><span>CU Boulder, May 2027. GPA 3.58, major 3.80</span></div>
+    <div><b>1,000+ hours in CAD</b><span>Siemens NX, SOLIDWORKS (CSWA), Fusion 360, Onshape</span></div>
+    <div><b>1,000+ hours on machines</b><span>3- and 5-axis CNC, manual mills and lathes, TIG and MIG welding</span></div>
+  </div>
 </div>
-<hr>
-{% endfor %}
 
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
-    {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+<section id="work" class="block">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="sub">Each project lists what I was responsible for. Most of these parts I designed in CAD and then made myself.</p>
+
+    <article class="sheet">
+      <div class="body">
+        <div class="text">
+          <h3>Custom brass putter</h3>
+          <p class="role">Personal project. Design, simulation, machining</p>
+          <p>A fully custom putter head, designed from scratch and milled from solid brass.</p>
+          <ul>
+            <li>Modeled the head in CAD and simulated weight distribution to tune how it feels at impact</li>
+            <li>Milled it on a CNC mill and finished it with laser engraving</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Material</dt><dd>Brass</dd></div>
+          <div><dt>Process</dt><dd>CNC milling, laser engraving</dd></div>
+          <div><dt>Role</dt><dd>Sole designer and machinist</dd></div>
+          <div><dt>Status</dt><dd>Complete</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="body">
+        <div class="text">
+          <h3>Automated pick-and-place machine</h3>
+          <p class="role">Senior design, sponsored by BAE Systems. Electromechanical engineer</p>
+          <p>A five-person team is building a machine that places plugs into a radome. I own how the actuators, sensors and electronics fit together and get powered.</p>
+          <ul>
+            <li>Integrated 8 actuators and 9 sensors and cameras on a Raspberry Pi 5 and Klipper controller</li>
+            <li>Packaged the electronics enclosure with a custom mounting plate, printed shelf and CNC-machined panel cutouts</li>
+            <li>Designed four hub PCBs in KiCad, each device on its own fused branch</li>
+            <li>Sized the 24 V power system with 1.7× margin over worst-case peak, plus a latching hardware e-stop</li>
+            <li>Ran trade studies for the controller, motors and servos, and cut electrical vendors from about 20 to 11</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Sponsor</dt><dd>BAE Systems</dd></div>
+          <div><dt>Budget</dt><dd>$4,000 to $6,000</dd></div>
+          <div><dt>Tools</dt><dd>KiCad, CAD, CNC</dd></div>
+          <div><dt>Dates</dt><dd>Aug 2026 to present</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="body">
+        <div class="text">
+          <h3>Watch, built from scratch</h3>
+          <p class="role">Personal project. Design and machining</p>
+          <p>I'm designing and making my own watch case, dial, crown and band. The parts have to fit together within a thousandth of an inch.</p>
+          <ul>
+            <li>Machining the small parts to sub-thou tolerances</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Tolerance</dt><dd>Under 0.001 in</dd></div>
+          <div><dt>Parts</dt><dd>Case, dial, crown, band</dd></div>
+          <div><dt>Role</dt><dd>Sole designer and machinist</dd></div>
+          <div><dt>Status</dt><dd>In progress</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="body">
+        <div class="text">
+          <h3>RoboMaster barrel switcher</h3>
+          <p class="role">CU Robotics. Robot designer</p>
+          <p>CU Robotics builds new robots every year for the national RoboMaster competition, where robots fire balls at each other. I designed and made the barrel switcher on the robot's gimbal.</p>
+          <ul>
+            <li>Designed it to survive hits from golf-ball-sized projectiles at 40 mph</li>
+            <li>Fit it tightly into the gimbal around the rest of the team's parts</li>
+            <li>Also designed the motor housings and mounts for the team's balancing robot</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Load case</dt><dd>40 mph impacts</dd></div>
+          <div><dt>Role</dt><dd>Designer and fabricator</dd></div>
+          <div class="wide"><dt>Dates</dt><dd>Sep 2023 to Aug 2024</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="body">
+        <div class="text">
+          <h3>Plastic bottle recycler</h3>
+          <p class="role">First-year design project. Manufacturing and design lead</p>
+          <p>A machine that turns PET bottles into usable 3D printing filament.</p>
+          <ul>
+            <li>Led design and manufacturing for a team of five</li>
+            <li>Kept the team on schedule from concept through a working machine</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Team</dt><dd>5 students</dd></div>
+          <div><dt>Dates</dt><dd>Aug to Dec 2023</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="body">
+        <div class="text">
+          <h3>Drill-powered vehicle</h3>
+          <p class="role">Component Design course. Project manager</p>
+          <p>A vehicle driven by a cordless drill, taken from concept to a working prototype.</p>
+          <ul>
+            <li>Led a five-person team through design, build and testing</li>
+            <li>TIG welded the custom frame and machined components for fit</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Process</dt><dd>TIG welding, machining</dd></div>
+          <div><dt>Dates</dt><dd>Jan to Apr 2026</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="body">
+        <div class="text">
+          <h3>Autonomous soccer robot chassis</h3>
+          <p class="role">Graduate Mechatronics course. Chassis designer</p>
+          <p>A robot that finds the ball with a camera and scores on its own. I designed the chassis that holds everything.</p>
+          <ul>
+            <li>Packaged the drive, kicker and electronics into a 14 × 12 × 12 in envelope</li>
+            <li>Built on a $300 budget</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Envelope</dt><dd>14 × 12 × 12 in</dd></div>
+          <div><dt>Budget</dt><dd>$300</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="body">
+        <div class="text">
+          <h3>Desktop CNC mill</h3>
+          <p class="role">Personal project. Design and build</p>
+          <p>A compact CNC mill for home use. I use it to mill circuit boards for my own projects.</p>
+        </div>
+        <dl class="tb">
+          <div><dt>Use</dt><dd>PCB milling</dd></div>
+          <div><dt>Role</dt><dd>Designer and builder</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="experience" class="block">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">I started 3D printing in 2016 and haven't stopped making things since.</p>
+    <div class="jobs">
+      <div class="job">
+        <div class="when">May to Aug 2026</div>
+        <div>
+          <h3>Emerson</h3>
+          <p class="pos">Mechanical Design Intern, Boulder, CO</p>
+          <p>Designed welding fixtures and tooling assemblies for flow meter production in Siemens NX. Made 30+ part and assembly drawings with GD&amp;T, ran tolerance stack-ups, and reviewed other engineers' drawings. FEA on one design found a critical failure point, and I recommended a material change to fix it. I also machined fixture parts on a Haas CNC for production use.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">Oct 2023 to present</div>
+        <div>
+          <h3>CU Aerospace Machine Shop</h3>
+          <p class="pos">Machinist, Boulder, CO</p>
+          <p>Make parts for senior design teams and researchers, including rocket nose cones and parts that have flown to space. I help students change their designs so they're easier to make, and I train students on the shop's mills, lathes and other manual machines.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">May to Aug 2024</div>
+        <div>
+          <h3>Tony's Machine Shop</h3>
+          <p class="pos">Machinist, Scotts Valley, CA</p>
+          <p>One of three machinists at a prototype and low-volume shop. Worked with client engineers to change designs and bring down cost, and machined thousands of parts in plastics, steels and exotic alloys on 3- and 5-axis CNC and manual machines.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">Jun 2022 to Aug 2023</div>
+        <div>
+          <h3>Archer Components</h3>
+          <p class="pos">Shifter Specialist</p>
+          <p>Diagnosed and repaired electronic bike shifters with SMD soldering and ultrasonic welding, kept the 3D printers running, and wrote the assembly and repair manual for all seven products.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Tools</h2>
+    <p class="sub">What I work in day to day.</p>
+    <div class="skills">
+      <div><b>Design</b><span>GD&amp;T (ASME Y14.5), tolerance stack-ups, drawings, design for manufacturability, FEA</span></div>
+      <div><b>CAD</b><span>Siemens NX, Teamcenter, SOLIDWORKS (CSWA), Fusion 360, Onshape</span></div>
+      <div><b>CAM</b><span>Mastercam, SolidCAM, HSMWorks, Fusion 360 CAM</span></div>
+      <div><b>Fabrication</b><span>3- and 5-axis CNC mills, CNC and manual lathes, TIG and MIG welding, 3D printing (FDM, SLA, SLS)</span></div>
+      <div><b>Electronics</b><span>KiCad PCB design, wiring diagrams, SMD soldering, Raspberry Pi</span></div>
+      <div><b>Programming</b><span>MATLAB, Python, Excel</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>The best way to reach me is email.</p>
+    <div class="links">
+      <a href="mailto:colby@trefethen.us">colby@trefethen.us</a>
+      <a href="https://www.linkedin.com/in/colbytrefethen/">LinkedIn</a>
+      <a href="Colby_Trefethen_Resume.pdf">Resume (PDF)</a>
+    </div>
+    <small>© 2026 Colby Trefethen</small>
+  </div>
+</footer>
+</body>
+</html>
