@@ -68,6 +68,11 @@ section>.wrap>p.sub{color:var(--graphite);margin:0 0 36px;max-width:60ch}
   linear-gradient(var(--rule),var(--rule)) center/1.5px 100% no-repeat,
   linear-gradient(var(--rule),var(--rule)) center/100% 1.5px no-repeat}
 .view .tag{position:absolute;left:12px;bottom:10px;font-size:.78rem;color:var(--graphite);background:var(--sheet);padding:2px 6px}
+.sheet.wide{grid-template-columns:1fr}
+.sheet.wide .views{border-right:0;border-bottom:1px solid var(--ink)}
+.sheet.wide .view{min-height:0}
+.sheet.wide .view img{height:auto;aspect-ratio:auto}
+@media (min-width:861px){.sheet.wide .body{flex-direction:row}.sheet.wide .tb{width:340px;flex:none;border-top:0;border-left:1px solid var(--ink);align-content:start}}
 .body{display:flex;flex-direction:column}
 .body .text{padding:28px 30px 24px;flex:1}
 .body h3{margin:0 0 4px;font-weight:750;font-variation-settings:"wdth" 80;font-size:clamp(1.6rem,1.2rem + 1.2vw,2.2rem);line-height:1.05}
@@ -161,6 +166,30 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
   <div class="wrap">
     <h2>Selected work</h2>
     <p class="sub">Each project lists what I was responsible for. Most of these parts I designed in CAD and then made myself.</p>
+
+    <article class="sheet wide">
+      <div class="views">
+        <div class="view"><img src="img/pencil.jpg" alt="Brass mechanical pencil with a knurled grip and steel tip, lying on a dark workbench" width="1600" height="611" loading="lazy"></div>
+      </div>
+      <div class="body">
+        <div class="text">
+          <h3>Brass mechanical pencil</h3>
+          <p class="role">Personal project. Reverse engineering and lathe work</p>
+          <p>A working mechanical pencil with a body I made from solid brass on the lathe.</p>
+          <ul>
+            <li>Measured every internal part of a store-bought mechanical pencil and reverse-engineered the body around them</li>
+            <li>Turned, faced and reamed the brass body to make the housing for the mechanism</li>
+            <li>Knurled the grip</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Material</dt><dd>Brass</dd></div>
+          <div><dt>Process</dt><dd>Turning, facing, reaming, knurling</dd></div>
+          <div><dt>Role</dt><dd>Sole designer and machinist</dd></div>
+          <div><dt>Status</dt><dd>Complete</dd></div>
+        </dl>
+      </div>
+    </article>
 
     <article class="sheet">
       <div class="body">
