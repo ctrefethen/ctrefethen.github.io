@@ -73,6 +73,10 @@ section>.wrap>p.sub{color:var(--graphite);margin:0 0 36px;max-width:60ch}
 .sheet.wide .view{min-height:0}
 .sheet.wide .view img{height:auto;aspect-ratio:auto}
 @media (min-width:861px){.sheet.wide .body{flex-direction:row}.sheet.wide .tb{width:340px;flex:none;border-top:0;border-left:1px solid var(--ink);align-content:start}}
+.views.trio{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.views.trio .view:first-child{grid-row:1/3}
+.views.pair{grid-template-columns:1fr 1fr}
+.view img{position:absolute;inset:0}
 .body{display:flex;flex-direction:column}
 .body .text{padding:28px 30px 24px;flex:1}
 .body h3{margin:0 0 4px;font-weight:750;font-variation-settings:"wdth" 80;font-size:clamp(1.6rem,1.2rem + 1.2vw,2.2rem);line-height:1.05}
@@ -112,6 +116,10 @@ footer a{color:var(--paper)}
 footer small{display:block;margin-top:42px;color:#9AA2A9}
 
 @media (max-width:860px){
+  .sheet:has(.views){grid-template-columns:1fr}
+  .views.trio{height:420px}
+  .views.pair{height:260px}
+  .views.trio .view,.views.pair .view{min-height:0}
   .hero{grid-template-columns:1fr}
   .hero figure{max-width:240px}
   .sheet{grid-template-columns:1fr}
@@ -192,19 +200,25 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
     </article>
 
     <article class="sheet">
+      <div class="views trio">
+        <div class="view"><img src="img/putter-aluminum.jpg" alt="Finished aluminum putter head on a shaft, behind a golf ball on carpet" loading="lazy"><span class="tag">Aluminum test head, assembled</span></div>
+        <div class="view"><img src="img/putter-cast.jpg" alt="Cast aluminum putter head showing the milled back pocket" loading="lazy"><span class="tag">Cast and milled pocket</span></div>
+        <div class="view"><img src="img/putter-face.jpg" alt="Milled face of the aluminum putter head" loading="lazy"><span class="tag">Milled face</span></div>
+      </div>
       <div class="body">
         <div class="text">
-          <h3>Custom brass putter</h3>
-          <p class="role">Personal project. Design, simulation, machining</p>
-          <p>A fully custom putter head, designed from scratch and milled from solid brass.</p>
+          <h3>Custom putter</h3>
+          <p class="role">Personal project. Design, simulation, casting, machining</p>
+          <p>A putter head I designed from scratch. I cast a test head in aluminum first, then made the final one from brass.</p>
           <ul>
             <li>Modeled the head in CAD and simulated weight distribution to tune how it feels at impact</li>
-            <li>Milled it on a CNC mill and finished it with laser engraving</li>
+            <li>Cast the aluminum test head and milled its pocket and face</li>
+            <li>Milled the final head from brass and finished it with laser engraving</li>
           </ul>
         </div>
         <dl class="tb">
-          <div><dt>Material</dt><dd>Brass</dd></div>
-          <div><dt>Process</dt><dd>CNC milling, laser engraving</dd></div>
+          <div><dt>Material</dt><dd>Cast aluminum (test), brass (final)</dd></div>
+          <div><dt>Process</dt><dd>Casting, CNC milling, laser engraving</dd></div>
           <div><dt>Role</dt><dd>Sole designer and machinist</dd></div>
           <div><dt>Status</dt><dd>Complete</dd></div>
         </dl>
@@ -292,6 +306,10 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
     </article>
 
     <article class="sheet">
+      <div class="views pair">
+        <div class="view"><img src="img/vehicle-frame.jpg" alt="TIG-welded square steel tube frame on a welding table" loading="lazy"><span class="tag">Welded frame</span></div>
+        <div class="view"><img src="img/vehicle-ride.jpg" alt="Colby riding the finished drill-powered vehicle outside the shop" loading="lazy"><span class="tag">First ride</span></div>
+      </div>
       <div class="body">
         <div class="text">
           <h3>Drill-powered vehicle</h3>
