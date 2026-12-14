@@ -71,12 +71,13 @@ section>.wrap>p.sub{color:var(--graphite);margin:0 0 36px;max-width:60ch}
 .sheet.wide{grid-template-columns:1fr}
 .sheet.wide .views{border-right:0;border-bottom:1px solid var(--ink)}
 .sheet.wide .view{min-height:0}
-.sheet.wide .views:not(.process):not(.process6) .view img{position:static;height:auto;aspect-ratio:auto}
+.sheet.wide .views:not(.process):not(.process6):not(.vids) .view img{position:static;height:auto;aspect-ratio:auto}
 @media (min-width:861px){.sheet.wide .body{flex-direction:row}.sheet.wide .tb{width:340px;flex:none;border-top:0;border-left:1px solid var(--ink);align-content:start}}
 .views.trio{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .views.trio .view:first-child{grid-row:1/3}
 .views.pair{grid-template-columns:1fr 1fr}
 .views.stack{grid-template-rows:1fr 1fr}
+.views.vids .view{aspect-ratio:1;min-height:0}
 .views.process6{grid-template-columns:repeat(6,1fr)}
 .views.process6 .view{grid-column:span 2;aspect-ratio:4/3;min-height:0}
 .views.process6 .view:first-child{grid-column:1/-1;aspect-ratio:auto;height:clamp(220px,32vw,420px)}
@@ -135,6 +136,7 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
   .sheet:has(.views){grid-template-columns:1fr}
   .views.trio{height:420px}
   .views.pair{height:260px}
+  .views.pair.vids{height:auto}
   .views.stack{height:480px}
   .views.process{grid-template-columns:repeat(2,1fr)}
   .views.process6{grid-template-columns:repeat(2,1fr)}
@@ -256,6 +258,28 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
     </article>
 
     <article class="sheet wide">
+      <div class="views pair vids">
+        <div class="view"><video src="img/five-axis-1.mp4" poster="img/five-axis-1.jpg" muted loop playsinline preload="none" aria-label="5-axis CNC mill cutting a part under coolant"></video><span class="tag">5-axis toolpath, part 1</span></div>
+        <div class="view"><video src="img/five-axis-2.mp4" poster="img/five-axis-2.jpg" muted loop playsinline preload="none" aria-label="5-axis CNC mill cutting a part from an angle under coolant"></video><span class="tag">5-axis toolpath, part 2</span></div>
+      </div>
+      <div class="body">
+        <div class="text">
+          <h3>5-axis CNC machining</h3>
+          <p class="role">CAM programming and machine operation</p>
+          <p>Parts I programmed and ran on a 5-axis CNC mill.</p>
+          <ul>
+            <li>Wrote the CAM programs for the 5-axis toolpaths</li>
+            <li>Set up and ran the parts on the machine</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Machine</dt><dd>5-axis CNC mill</dd></div>
+          <div><dt>Role</dt><dd>Programmer and operator</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sheet wide">
       <div class="views">
         <div class="view"><img src="img/pencil.jpg" alt="Brass mechanical pencil with a knurled grip and steel tip, lying on a dark workbench" width="1600" height="611" loading="lazy"></div>
       </div>
@@ -353,7 +377,7 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
 
     <article class="sheet">
       <div class="views">
-        <div class="view"><video src="img/robomaster-switcher.mp4" poster="img/robomaster-gimbal.jpg" autoplay muted loop playsinline aria-label="Video of the robot gimbal with the barrel switcher moving the barrels side to side"></video><span class="tag">Barrel switcher in motion</span></div>
+        <div class="view"><video src="img/robomaster-switcher.mp4" poster="img/robomaster-gimbal.jpg" muted loop playsinline preload="none" aria-label="Video of the robot gimbal with the barrel switcher moving the barrels side to side"></video><span class="tag">Barrel switcher in motion</span></div>
       </div>
       <div class="body">
         <div class="text">
@@ -534,9 +558,17 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
   </div>
 </footer>
 <script>
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
-}
+(() => {
+  const vids = document.querySelectorAll('video');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    vids.forEach(v => { v.controls = true; v.preload = 'metadata'; });
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); });
+  }, { threshold: 0.25 });
+  vids.forEach(v => io.observe(v));
+})();
 </script>
 </body>
 </html>
