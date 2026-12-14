@@ -105,6 +105,10 @@ section>.wrap>p.sub{color:var(--graphite);margin:0 0 36px;max-width:60ch}
 /* experience */
 .jobs{border-top:2px solid var(--ink)}
 .job{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.job.photo{grid-template-columns:220px 1fr 220px}
+.job figure{margin:0}
+.job figure img{width:100%;height:auto;border:1px solid var(--ink)}
+.job figcaption{font-size:.82rem;color:var(--graphite);margin-top:6px}
 .job .when{color:var(--graphite);font-size:.95rem}
 .job h3{margin:0;font-weight:700;font-size:1.25rem}
 .job .pos{margin:2px 0 10px;color:var(--graphite)}
@@ -138,7 +142,8 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
   .views{border-right:0;border-bottom:1px solid var(--ink)}
   .facts{grid-template-columns:1fr}
   .facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
-  .job{grid-template-columns:1fr;gap:4px}
+  .job,.job.photo{grid-template-columns:1fr;gap:4px}
+  .job figure{max-width:260px;margin-top:12px}
   .skills{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:no-preference){
@@ -448,13 +453,17 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
           <p>Designed welding fixtures and tooling assemblies for flow meter production in Siemens NX. Made 30+ part and assembly drawings with GD&amp;T, ran tolerance stack-ups, and reviewed other engineers' drawings. FEA on one design found a critical failure point, and I recommended a material change to fix it. I also machined fixture parts on a Haas CNC for production use.</p>
         </div>
       </div>
-      <div class="job">
+      <div class="job photo">
         <div class="when">Oct 2023 to present</div>
         <div>
           <h3>CU Aerospace Machine Shop</h3>
           <p class="pos">Machinist, Boulder, CO</p>
-          <p>Make parts for senior design teams and researchers, including rocket nose cones and parts that have flown to space. I help students change their designs so they're easier to make, and I train students on the shop's mills, lathes and other manual machines.</p>
+          <p>Make parts for senior design teams and researchers, including graphite rocket nose cones and parts that have flown to space. I help students change their designs so they're easier to make, and I train students on the shop's mills, lathes and other manual machines.</p>
         </div>
+        <figure>
+          <img src="img/nosecone-shop.jpg" alt="Colby in a respirator and safety glasses inside a plastic enclosure at the mill" loading="lazy">
+          <figcaption>Machining graphite nose cones, in a respirator because of the dust</figcaption>
+        </figure>
       </div>
       <div class="job">
         <div class="when">May to Aug 2024</div>
