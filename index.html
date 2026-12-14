@@ -71,12 +71,15 @@ section>.wrap>p.sub{color:var(--graphite);margin:0 0 36px;max-width:60ch}
 .sheet.wide{grid-template-columns:1fr}
 .sheet.wide .views{border-right:0;border-bottom:1px solid var(--ink)}
 .sheet.wide .view{min-height:0}
-.sheet.wide .view img{height:auto;aspect-ratio:auto}
+.sheet.wide .views:not(.process) .view img{position:static;height:auto;aspect-ratio:auto}
 @media (min-width:861px){.sheet.wide .body{flex-direction:row}.sheet.wide .tb{width:340px;flex:none;border-top:0;border-left:1px solid var(--ink);align-content:start}}
 .views.trio{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .views.trio .view:first-child{grid-row:1/3}
 .views.pair{grid-template-columns:1fr 1fr}
 .views.stack{grid-template-rows:1fr 1fr}
+.views.process{grid-template-columns:repeat(4,1fr)}
+.views.process .view{aspect-ratio:4/3;min-height:0}
+.views.process .view:first-child{grid-column:1/-1;aspect-ratio:auto;height:clamp(220px,30vw,400px)}
 .view img{position:absolute;inset:0}
 .body{display:flex;flex-direction:column}
 .body .text{padding:28px 30px 24px;flex:1}
@@ -121,6 +124,7 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
   .views.trio{height:420px}
   .views.pair{height:260px}
   .views.stack{height:480px}
+  .views.process{grid-template-columns:repeat(2,1fr)}
   .views.stack .view{min-height:0}
   .views.trio .view,.views.pair .view{min-height:0}
   .hero{grid-template-columns:1fr}
@@ -179,6 +183,34 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
     <p class="sub">Each project lists what I was responsible for. Most of these parts I designed in CAD and then made myself.</p>
 
     <article class="sheet wide">
+      <div class="views process">
+        <div class="view"><img src="img/brass-engraved.jpg" alt="Finished brass putter head, laser engraved with the name Colby Trefethen" loading="lazy"><span class="tag">Finished head, laser engraved</span></div>
+        <div class="view"><img src="img/brass-rough.jpg" alt="Brass block in a CNC vise after the roughing pass, with stepped surfaces" loading="lazy"><span class="tag">1. Roughing</span></div>
+        <div class="view"><img src="img/brass-finish-pass.jpg" alt="Brass putter head in the CNC vise after the finishing pass" loading="lazy"><span class="tag">2. Finishing pass</span></div>
+        <div class="view"><img src="img/brass-off-machine.jpg" alt="Brass putter head on a workbench, just off the machine" loading="lazy"><span class="tag">3. Off the machine</span></div>
+        <div class="view"><img src="img/brass-finished.jpg" alt="Finished brass putter head showing the milled back pocket" loading="lazy"><span class="tag">4. Finished</span></div>
+      </div>
+      <div class="body">
+        <div class="text">
+          <h3>Custom brass putter</h3>
+          <p class="role">Personal project. Design, simulation, CNC machining</p>
+          <p>A putter head I designed from scratch and milled from a solid block of brass.</p>
+          <ul>
+            <li>Modeled the head in CAD and simulated weight distribution to tune how it feels at impact</li>
+            <li>Milled it on a CNC mill, from roughing through the finishing passes</li>
+            <li>Laser engraved my name on the finished head</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Material</dt><dd>Brass</dd></div>
+          <div><dt>Process</dt><dd>CNC milling, laser engraving</dd></div>
+          <div><dt>Role</dt><dd>Sole designer and machinist</dd></div>
+          <div><dt>Status</dt><dd>Complete</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sheet wide">
       <div class="views">
         <div class="view"><img src="img/pencil.jpg" alt="Brass mechanical pencil with a knurled grip and steel tip, lying on a dark workbench" width="1600" height="611" loading="lazy"></div>
       </div>
@@ -210,18 +242,17 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
       </div>
       <div class="body">
         <div class="text">
-          <h3>Custom putter</h3>
-          <p class="role">Personal project. Design, simulation, casting, machining</p>
-          <p>A putter head I designed from scratch. I cast a test head in aluminum first, then made the final one from brass.</p>
+          <h3>Cast aluminum test putter</h3>
+          <p class="role">Personal project. Casting and machining</p>
+          <p>Before cutting brass, I cast a test head in aluminum to try the design.</p>
           <ul>
-            <li>Modeled the head in CAD and simulated weight distribution to tune how it feels at impact</li>
-            <li>Cast the aluminum test head and milled its pocket and face</li>
-            <li>Milled the final head from brass and finished it with laser engraving</li>
+            <li>Cast the head, then milled its pocket and face</li>
+            <li>Fit it to a shaft</li>
           </ul>
         </div>
         <dl class="tb">
-          <div><dt>Material</dt><dd>Cast aluminum (test), brass (final)</dd></div>
-          <div><dt>Process</dt><dd>Casting, CNC milling, laser engraving</dd></div>
+          <div><dt>Material</dt><dd>Cast aluminum</dd></div>
+          <div><dt>Process</dt><dd>Casting, milling</dd></div>
           <div><dt>Role</dt><dd>Sole designer and machinist</dd></div>
           <div><dt>Status</dt><dd>Complete</dd></div>
         </dl>
