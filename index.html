@@ -71,12 +71,15 @@ section>.wrap>p.sub{color:var(--graphite);margin:0 0 36px;max-width:60ch}
 .sheet.wide{grid-template-columns:1fr}
 .sheet.wide .views{border-right:0;border-bottom:1px solid var(--ink)}
 .sheet.wide .view{min-height:0}
-.sheet.wide .views:not(.process) .view img{position:static;height:auto;aspect-ratio:auto}
+.sheet.wide .views:not(.process):not(.process6) .view img{position:static;height:auto;aspect-ratio:auto}
 @media (min-width:861px){.sheet.wide .body{flex-direction:row}.sheet.wide .tb{width:340px;flex:none;border-top:0;border-left:1px solid var(--ink);align-content:start}}
 .views.trio{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .views.trio .view:first-child{grid-row:1/3}
 .views.pair{grid-template-columns:1fr 1fr}
 .views.stack{grid-template-rows:1fr 1fr}
+.views.process6{grid-template-columns:repeat(6,1fr)}
+.views.process6 .view{grid-column:span 2;aspect-ratio:4/3;min-height:0}
+.views.process6 .view:first-child{grid-column:1/-1;aspect-ratio:auto;height:clamp(220px,32vw,420px)}
 .views.process{grid-template-columns:repeat(4,1fr)}
 .views.process .view{aspect-ratio:4/3;min-height:0}
 .views.process .view:first-child{grid-column:1/-1;aspect-ratio:auto;height:clamp(220px,30vw,400px)}
@@ -125,6 +128,8 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
   .views.pair{height:260px}
   .views.stack{height:480px}
   .views.process{grid-template-columns:repeat(2,1fr)}
+  .views.process6{grid-template-columns:repeat(2,1fr)}
+  .views.process6 .view{grid-column:auto}
   .views.stack .view{min-height:0}
   .views.trio .view,.views.pair .view{min-height:0}
   .hero{grid-template-columns:1fr}
@@ -206,6 +211,36 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
           <div><dt>Process</dt><dd>CNC milling, laser engraving</dd></div>
           <div><dt>Role</dt><dd>Sole designer and machinist</dd></div>
           <div><dt>Status</dt><dd>Complete</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="sheet wide">
+      <div class="views process6">
+        <div class="view"><img src="img/watch-finished.jpg" alt="Finished stainless steel watch case with lugs and a screwed bezel" loading="lazy"><span class="tag">Stainless steel case</span></div>
+        <div class="view"><img src="img/watch-rough.jpg" alt="Stainless steel watch case blank in a CNC vise after roughing" loading="lazy"><span class="tag">1. Roughing</span></div>
+        <div class="view"><img src="img/watch-finish-pass.jpg" alt="Stainless steel watch case in the CNC vise after the finishing pass" loading="lazy"><span class="tag">2. Finishing pass</span></div>
+        <div class="view"><img src="img/watch-off-machine.jpg" alt="Stainless steel watch case off the machine, still on its base plate" loading="lazy"><span class="tag">3. Off the machine</span></div>
+        <div class="view"><img src="img/watch-v1-jaws.jpg" alt="Earlier watch case held in custom 3D-printed vise jaws" loading="lazy"><span class="tag">First version, in 3D-printed jaws</span></div>
+        <div class="view"><img src="img/watch-v1-lugs.jpg" alt="Earlier watch case in 3D-printed jaws after the lugs were cut" loading="lazy"><span class="tag">First version, lugs cut</span></div>
+        <div class="view"><img src="img/watch-v1-movement.jpg" alt="Earlier watch case with the movement fitted inside" loading="lazy"><span class="tag">First version, movement test fit</span></div>
+      </div>
+      <div class="body">
+        <div class="text">
+          <h3>Watch, built from scratch</h3>
+          <p class="role">Personal project. Design, fixturing, CNC machining</p>
+          <p>I'm designing and making my own watch case, dial, crown and band. The parts have to fit together within a thousandth of an inch.</p>
+          <ul>
+            <li>Machined a first version of the case and test-fit the movement in it</li>
+            <li>Held the case in custom 3D-printed vise jaws to machine its second side</li>
+            <li>Milled the final case from stainless steel on a CNC mill, from roughing through the finishing passes</li>
+          </ul>
+        </div>
+        <dl class="tb">
+          <div><dt>Material</dt><dd>Stainless steel case</dd></div>
+          <div><dt>Tolerance</dt><dd>Under 0.001 in</dd></div>
+          <div><dt>Role</dt><dd>Sole designer and machinist</dd></div>
+          <div><dt>Status</dt><dd>In progress</dd></div>
         </dl>
       </div>
     </article>
@@ -302,25 +337,6 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
           <div><dt>Budget</dt><dd>$4,000 to $6,000</dd></div>
           <div><dt>Tools</dt><dd>KiCad, CAD, CNC</dd></div>
           <div><dt>Dates</dt><dd>Aug 2026 to present</dd></div>
-        </dl>
-      </div>
-    </article>
-
-    <article class="sheet">
-      <div class="body">
-        <div class="text">
-          <h3>Watch, built from scratch</h3>
-          <p class="role">Personal project. Design and machining</p>
-          <p>I'm designing and making my own watch case, dial, crown and band. The parts have to fit together within a thousandth of an inch.</p>
-          <ul>
-            <li>Machining the small parts to sub-thou tolerances</li>
-          </ul>
-        </div>
-        <dl class="tb">
-          <div><dt>Tolerance</dt><dd>Under 0.001 in</dd></div>
-          <div><dt>Parts</dt><dd>Case, dial, crown, band</dd></div>
-          <div><dt>Role</dt><dd>Sole designer and machinist</dd></div>
-          <div><dt>Status</dt><dd>In progress</dd></div>
         </dl>
       </div>
     </article>
