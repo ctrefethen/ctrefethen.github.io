@@ -105,6 +105,10 @@ section>.wrap>p.sub{color:var(--graphite);margin:0 0 36px;max-width:60ch}
 /* experience */
 .jobs{border-top:2px solid var(--ink)}
 .job{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.gallery figure{margin:0;background:var(--sheet);border:2px solid var(--ink)}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--ink)}
+.gallery figcaption{padding:10px 12px;font-size:.92rem}
 .job.photo{grid-template-columns:220px 1fr 220px}
 .job figure{margin:0}
 .job figure img{width:100%;height:auto;border:1px solid var(--ink)}
@@ -437,6 +441,19 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
         </dl>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>More parts</h2>
+    <p class="sub">Other parts I've machined.</p>
+    <div class="gallery">
+      <figure>
+        <img src="img/cnc-frame.jpg" alt="CNC-milled rectangular frame part with a pocketed center and tapped holes, held in a vise on the mill" loading="lazy">
+        <figcaption>CNC-milled frame, still in the vise</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
