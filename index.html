@@ -76,6 +76,7 @@ section>.wrap>p.sub{color:var(--graphite);margin:0 0 36px;max-width:60ch}
 .views.trio{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .views.trio .view:first-child{grid-row:1/3}
 .views.pair{grid-template-columns:1fr 1fr}
+.views.quad{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .views.stack{grid-template-rows:1fr 1fr}
 .views.vids .view{aspect-ratio:1;min-height:0}
 .views.process6{grid-template-columns:repeat(12,1fr)}
@@ -137,6 +138,8 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
   .sheet:has(.views){grid-template-columns:1fr}
   .views.trio{height:420px}
   .views.pair{height:260px}
+  .views.quad{height:460px}
+  .views.quad .view{min-height:0}
   .views.pair.vids{height:auto}
   .views.stack{height:480px}
   .views.process{grid-template-columns:repeat(2,1fr)}
@@ -458,10 +461,11 @@ footer small{display:block;margin-top:42px;color:#9AA2A9}
     </article>
 
     <article class="sheet">
-      <div class="views trio">
-        <div class="view"><img src="img/soccer-field.jpg" alt="The finished soccer robot on the field facing a red ball" loading="lazy"><span class="tag">Built robot on the field</span></div>
-        <div class="view"><img style="object-fit:contain;background:#fff" src="img/soccer-cad-open.jpg" alt="CAD model of the robot chassis with side panels removed, showing mecanum wheels, kicker and electronics" loading="lazy"><span class="tag">CAD, side panels off</span></div>
-        <div class="view"><img style="object-fit:contain;background:#fff" src="img/soccer-cad.jpg" alt="CAD model of the robot chassis with a side panel on" loading="lazy"><span class="tag">CAD</span></div>
+      <div class="views quad">
+        <div class="view"><img style="object-fit:contain;background:#fff" src="img/soccer-cad2.jpg" alt="CAD model of the soccer robot chassis" loading="lazy"><span class="tag">CAD</span></div>
+        <div class="view"><img src="img/soccer-field.jpg" style="object-position:center 30%" alt="The finished soccer robot on the field facing a red ball" loading="lazy"><span class="tag">On the field</span></div>
+        <div class="view"><img src="img/soccer-front.jpg" alt="Front of the built robot" loading="lazy"><span class="tag">Front of the built robot</span></div>
+        <div class="view"><img src="img/soccer-underside.jpg" alt="Underside of the robot showing four mecanum wheels and their gear motors" loading="lazy"><span class="tag">Underside, four mecanum wheels</span></div>
       </div>
       <div class="body">
         <div class="text">
